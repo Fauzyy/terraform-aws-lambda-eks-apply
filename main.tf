@@ -94,13 +94,7 @@ resource "aws_secretsmanager_secret_version" "cluster_auth_secret" {
   secret_id     = aws_secretsmanager_secret.cluster_auth_secret.id
   secret_string = var.eks_cluster.token
 
-  # all normal operations that change the secret_string will be ignored
-  # but the full resource will be replaced when an apply of the manifest
-  # needs to happen
   lifecycle {
-    ignore_changes = [
-      secret_string
-    ]
     replace_triggered_by = [
       terraform_data.apply_trigger
     ]
